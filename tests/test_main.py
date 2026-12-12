@@ -1,5 +1,5 @@
-from my_project.config import DEFAULT_NAME
-from my_project.services.greeter import greet
+from clarans.config import DEFAULT_NAME
+from clarans.services.greeter import greet
 
 
 def test_greet_default() -> None:

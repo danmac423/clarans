@@ -1,13 +1,13 @@
 [project]
-name = "my_project"
+name = "clarans"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-requires-python = ">=3.13"
+requires-python = ">=3.14"
 dependencies = []
 
 [project.scripts]
-my_project = "my_project.main:main"
+clarans = "clarans.main:main"
 
 [build-system]
 requires = ["hatchling"]
@@ -15,15 +15,15 @@ build-backend = "hatchling.build"
 
 [dependency-groups]
 dev = [
-    "pre-commit>=4.0.0",
-    "pytest>=9.1.1",
-    "pytest-cov>=6.0.0",
-    "ruff>=0.17.1",
-    "ty>=0.0.89",
+    "pre-commit>=4.7.0",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.7",
+    "ty>=1.4.0",
 ]
 
 [tool.ruff]
-target-version = "py313"
+target-version = "py314"
 line-length = 120
 
 [tool.pytest.ini_options]
