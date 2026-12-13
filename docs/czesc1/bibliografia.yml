@@ -1,0 +1,17 @@
+ng2002:
+  type: article
+  title: "CLARANS: A Method for Clustering Objects for Spatial Data Mining"
+  author: ["Ng, Raymond T.", "Han, Jiawei"]
+  date: 2002
+  page-range: 1003-1016
+  parent:
+    type: periodical
+    title: IEEE Transactions on Knowledge and Data Engineering
+    volume: 14
+    issue: 5
+
+benchmark:
+  type: repository
+  title: clustering-benchmark
+  author: deric
+  url: https://github.com/deric/clustering-benchmark

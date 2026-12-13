@@ -7,7 +7,9 @@ from clarans.clustering import Clarans, assign
 from clarans.distance import euclidean
 
 # Three well separated groups of four points.
-DATA = np.array([[x + dx, y + dy] for x, y in [(0, 0), (10, 0), (0, 10)] for dx, dy in [(0, 0), (1, 0), (0, 1), (2, 2)]])
+DATA = np.array(
+    [[x + dx, y + dy] for x, y in [(0, 0), (10, 0), (0, 10)] for dx, dy in [(0, 0), (1, 0), (0, 1), (2, 2)]]
+)
 
 
 @pytest.mark.parametrize(
