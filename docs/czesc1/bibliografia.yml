@@ -10,6 +10,18 @@ ng2002:
     volume: 14
     issue: 5
 
+scikitclarans:
+  type: repository
+  title: scikit-clarans
+  author: "Nguyen, Ngoc Thien"
+  url: https://github.com/ThienNguyen3001/scikit-clarans
+
+sklearnextra:
+  type: repository
+  title: scikit-learn-extra
+  author: scikit-learn-contrib
+  url: https://github.com/scikit-learn-contrib/scikit-learn-extra
+
 benchmark:
   type: repository
   title: clustering-benchmark

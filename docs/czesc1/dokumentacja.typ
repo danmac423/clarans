@@ -1,4 +1,4 @@
-#set document(title: "CLARANS – projekt implementacji")
+#set document(title: "CLARANS - projekt implementacji")
 #set page(paper: "a4", margin: 2.3cm, numbering: "1")
 #set text(lang: "pl", size: 10.5pt)
 #set par(justify: true)
@@ -16,7 +16,7 @@
   #text(size: 12pt)[Projekt z przedmiotu MED, część 1: projekt implementacji]
   #v(0.2em)
   // Uzupełnij przed oddaniem.
-  Imię i nazwisko, nr albumu
+  Daniel Machniak, 325190
 ]
 
 #v(0.8em)
@@ -32,12 +32,12 @@ $ "koszt"(M) = sum_(j=1)^n min_(m in M) d(O_j, O_m), quad |M| = k $
 Każdy obiekt należy do grupy swojego najbliższego medoidu.
 
 *Zakres obejmuje:*
-- algorytm CLARANS dla obiektów punktowych (rozdziały 2.2 i 3.1–3.3 artykułu),
+- algorytm CLARANS dla obiektów punktowych (rozdziały 2.2 i 3.1-3.3 artykułu),
 - odległość euklidesową i Manhattan, z możliwością dodania kolejnych,
 - wczytywanie zbiorów danych i uruchamianie z wiersza poleceń,
-- eksperymenty na publicznie dostępnych zbiorach.
+- eksperymenty na publicznie dostępnych zbiorach, w tym porównanie z gotowymi implementacjami CLARANS i PAM.
 
-*Poza zakresem* są obiekty wielokątne (rozdział 4 artykułu), atrybuty kategoryczne oraz własne implementacje algorytmów PAM i CLARA.
+*Poza zakresem* są obiekty wielokątne (rozdział 4 artykułu), atrybuty kategoryczne oraz własne implementacje algorytmów PAM i CLARA. Do porównań posłużą gotowe biblioteki.
 
 = Algorytm
 
@@ -69,10 +69,10 @@ Najczęstszą operacją jest ocena zamiany medoidu $O_m$ na obiekt $O_p$. Niech 
     [3], [$O_(j,2)$], [$d(O_j, O_p) >= d(O_j, O_(j,2))$], [$0$],
     [4], [$O_(j,2)$], [$d(O_j, O_p) < d(O_j, O_(j,2))$], [$d(O_j, O_p) - d(O_j, O_(j,2))$],
   ),
-  caption: [Przypadki przy zamianie $O_m$ na $O_p$ (wzory 1–4 w @ng2002)],
+  caption: [Przypadki przy zamianie $O_m$ na $O_p$ (wzory 1-4 w @ng2002)],
 )
 
-We wszystkich przypadkach obiekt trafia do bliższego z dwóch: $O_p$ albo $O_(j,2)$. Cztery przypadki sprowadzają się więc do jednego wzoru, który można policzyć bez instrukcji warunkowych dla poszczególnych obiektów:
+We wszystkich przypadkach obiekt trafia do bliższego z dwóch: $O_p$ albo $O_(j,2)$. Cztery przypadki sprowadzają się więc do jednego wzoru:
 
 $ T C_(m p) = sum_j [ min(d(O_j, O_p), d(O_j, O_(j,2))) - d_1(j) ] $
 
@@ -104,10 +104,10 @@ $ "maxneighbor" = cases(
 
 == Technologie
 
-- *Python 3.14* – popularny język z bogatym zapleczem do analizy danych.
-- *NumPy* – przechowywanie danych i operacje na całych tablicach. Sam algorytm jest implementowany bez gotowych bibliotek do grupowania.
-- *uv*, *pytest*, *ruff*, *ty* – zarządzanie zależnościami, testy, kontrola stylu i typów.
-- *scikit-learn* – tylko w eksperymentach, do obliczania miar jakości.
+- *Python 3.14* - popularny język z bogatym zapleczem do analizy danych.
+- *NumPy* - przechowywanie danych i operacje na całych tablicach.
+- *uv*, *pytest*, *ruff*, *ty* - zarządzanie zależnościami, testy, kontrola stylu i typów.
+
 
 == Struktura
 
@@ -117,7 +117,7 @@ $ "maxneighbor" = cases(
     table.header[Moduł][Zawartość],
     [`distance.py`], [typ `Metric`, funkcje `euclidean` i `manhattan`],
     [`clustering.py`], [klasa `Assignment`, funkcje `assign` i `swap_cost`, klasa `Clarans`],
-    [`io.py`], [wczytywanie plików ARFF, oddzielenie klas od atrybutów],
+    [`data.py`], [wczytywanie plików ARFF, oddzielenie klas od atrybutów],
     [`main.py`], [interfejs wiersza poleceń],
     [`tests/`], [testy jednostkowe i testy całego algorytmu],
   ),
@@ -131,7 +131,7 @@ $ "maxneighbor" = cases(
     [`Clarans.fit`], [uruchamia `numlocal` przeszukiwań i zapamiętuje najlepsze], [1, 7, 8],
     [`Clarans._search_local`], [przechodzi od losowego węzła do minimum lokalnego], [2, 3, 5, 6],
     [`Clarans._random_neighbor`], [losuje medoid do usunięcia i obiekt, który go zastąpi], [4],
-    [`swap_cost`], [oblicza $T C_(m p)$], [4 (wzory 1–5)],
+    [`swap_cost`], [oblicza $T C_(m p)$], [4 (wzory 1-5)],
     [`assign`], [wyznacza dla każdego obiektu najbliższy medoid i odległości do dwóch najbliższych], [2, 5],
     [`Clarans._resolve_maxneighbor`], [ustala `maxneighbor` na podstawie $n$ i $k$], [1],
   ),
@@ -166,7 +166,6 @@ model.cost_            # koszt znalezionego rozwiązania
     columns: (auto, auto, 1fr),
     table.header[Dane][Reprezentacja][Uzasadnienie],
     [dane źródłowe], [tablica `float64` o kształcie $(n, d)$], [odległości od jednego obiektu do wszystkich liczy jedna operacja],
-    [klasy wzorcowe], [osobna tablica $(n)$], [służą tylko do oceny, algorytm ich nie otrzymuje],
     [węzeł grafu], [lista $k$ numerów wierszy], [przejście do sąsiada to podmiana jednego elementu],
     [`Assignment.nearest`], [tablica $(n)$ liczb całkowitych], [pozycja najbliższego medoidu na liście, jednocześnie numer grupy],
     [`Assignment.nearest_distance`], [tablica $(n)$], [$d_1(j)$, suma to koszt węzła],
@@ -197,37 +196,7 @@ model.cost_            # koszt znalezionego rozwiązania
 
 $ T = underbrace(L dot O(n d), "oceny sąsiadów") + underbrace(("numlocal" + Z) dot O(k n d), "przypisania obiektów"). $
 
-Przypisanie wykonuje się raz na początku każdego z `numlocal` przeszukiwań i po każdej przyjętej zamianie. Wartości $L$ i $Z$ zależą od danych i losowania, więc nie są znane z góry. Każde przeszukiwanie kończy się jednak oceną `maxneighbor` kolejnych sąsiadów bez poprawy, zatem
-
-$ L >= "numlocal" dot "maxneighbor". $
-
-*Wzrost liczby obiektów* wydłuża każdą ocenę proporcjonalnie do $n$. Dla dużych zbiorów domyślny `maxneighbor` również rośnie z $n$, więc przy dwukrotnie większym zbiorze ta końcowa seria ocen trwa około cztery razy dłużej. Przy stałym `maxneighbor` jej koszt rośnie liniowo.
-
-Dla porównania PAM w każdej iteracji ocenia wszystkich $k(n-k)$ sąsiadów, co wymaga $O(k(n-k)^2)$ operacji @ng2002.
-
-== Szacunki dla planowanych zbiorów
-
-Tabela pokazuje, ilu sąsiadów trzeba sprawdzić, aby uznać węzeł za minimum lokalne, przy domyślnym `maxneighbor`. Przyjęto $k$ równe liczbie klas. Ostatnia kolumna to rozmiar największej tablicy tymczasowej w `assign`, czyli $k dot n dot d$ liczb po 8 bajtów.
-
-#figure(
-  table(
-    columns: (auto, auto, auto, auto, auto, auto),
-    align: right + horizon,
-    table.header[Zbiór][PAM: $k(n-k)$][CLARANS: `maxneighbor`][Udział][Odległości: $"maxneighbor" dot n$][Pamięć `assign`],
-    [`wine`], [525], [250], [47,62%], [$"4,5" dot 10^4$], [0,1 MB],
-    [`R15`], [8 775], [250], [2,85%], [$"1,5" dot 10^5$], [0,1 MB],
-    [`D31`], [95 139], [1 189], [1,25%], [$"3,7" dot 10^6$], [1,5 MB],
-    [`s-set1`], [74 775], [934], [1,25%], [$"4,7" dot 10^6$], [1,2 MB],
-    [`letter`], [519 324], [6 491], [1,25%], [$"1,3" dot 10^8$], [66,6 MB],  ),
-  caption: [Szacowany koszt potwierdzenia jednego minimum lokalnego],
-)
-
-
-== Oczekiwana jakość
-
-Według autorów algorytmu sprawdzanie od 1,25% do 1,5% sąsiadów daje wyniki gorsze o kilka procent od niemal pełnego przeszukiwania, a zwiększanie `numlocal` powyżej 2 niewiele poprawia @ng2002. Eksperymenty sprawdzą, czy te obserwacje potwierdzają się na innych zbiorach.
-
-Ograniczeniem metody jest to, że każdy obiekt trafia do najbliższego medoidu. Dla grup wydłużonych lub o nieregularnych kształtach nawet minimum globalne może nie odpowiadać klasom wzorcowym.
+Przypisanie wykonuje się raz na początku każdego z `numlocal` przeszukiwań i po każdej przyjętej zamianie. Wartości $L$ i $Z$ zależą od danych i losowania, więc nie są znane z góry.
 
 = Plan testów
 
@@ -248,8 +217,6 @@ Zbiory pochodzą z repozytorium _clustering-benchmark_ @benchmark.
   caption: [Planowane zbiory danych],
 )
 
-Atrybuty zbioru `wine` mają bardzo różne skale, dlatego przed grupowaniem zostaną zestandaryzowane. Bez tego o odległości decydowałby głównie atrybut o największych wartościach.
-
 == Eksperymenty
 
 #figure(
@@ -259,7 +226,8 @@ Atrybuty zbioru `wine` mają bardzo różne skale, dlatego przed grupowaniem zos
     [wpływ `maxneighbor`], [od 0,5% do 5% sąsiadów; dla małego zbioru `wine` od 5% do 100%], [`s-set1`, `D31`, `wine`],
     [wpływ `numlocal`], [od 1 do 5], [`s-set1`, `D31`, `wine`],
     [wpływ $k$], [wartości wokół liczby klas], [`R15`, `s-set1`],
-    [skalowalność względem $n$ i $d$], [losowe podzbiory rekordów (`maxneighbor` stałe i domyślne) oraz od 2 do 16 atrybutów], [`letter`],  ),
+    [skalowalność względem $n$ i $d$], [losowe podzbiory rekordów (`maxneighbor` stałe i domyślne) oraz od 2 do 16 atrybutów], [`letter`],
+  ),
   caption: [Plan eksperymentów],
 )
 
@@ -268,7 +236,17 @@ Poza badaniem wpływu $k$ liczba grup jest równa liczbie klas. W badaniu skalow
 Każda konfiguracja zostanie uruchomiona co najmniej 10 razy z różnymi ziarnami, jak w artykule. Raportowane będą średnia i rozrzut następujących miar:
 - *czas wykonania* i liczba ocenionych sąsiadów,
 - *koszt* rozwiązania, czyli wartość minimalizowanej funkcji,
-- *Adjusted Rand Index* (ARI) – zgodność z klasami wzorcowymi; 1 oznacza identyczny podział, a wartości bliskie 0 zgodność na poziomie losowym.
+- *Adjusted Rand Index* (ARI) - zgodność z klasami wzorcowymi; 1 oznacza identyczny podział, a wartości bliskie 0 zgodność na poziomie losowym,
+- *współczynnik Silhouette* - jakość podziału bez użycia klas wzorcowych, od -1 do 1,
+- *homogeniczność i kompletność* - rozkładają zgodność z klasami na dwa błędy. Homogeniczność spada, gdy grupa łączy obiekty różnych klas (za małe $k$), a kompletność, gdy jedna klasa jest rozdzielona na kilka grup (za duże $k$). Obie mają wartości od 0 do 1.
+
+== Weryfikacja i porównania
+
+Oprócz badania własności algorytmu wyniki zostaną porównane z gotowymi implementacjami, na zbiorach `R15`, `s-set1` i `wine`.
+
+*Poprawność.* Wyniki zostaną porównane z biblioteką `scikit-clarans` @scikitclarans, przy równoważnych parametrach i tej samej metryce.
+
+*Porównanie z PAM.* Wyniki zostaną zestawione z `KMedoids(method="pam")` z biblioteki `scikit-learn-extra` @sklearnextra. PAM jest dokładniejszy, ale w jednej iteracji ocenia wszystkie $k(n-k)$ sąsiadów, więc porównanie obejmie tylko zbiory, na których kończy się w rozsądnym czasie. Sprawdzone zostanie, czy CLARANS zbliża się do kosztu PAM przy małym ułamku sąsiadów i ile razy jest szybszy.
 
 
 #bibliography("bibliografia.yml", title: "Bibliografia", style: "ieee")
